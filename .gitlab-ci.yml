@@ -8,7 +8,7 @@ pages:
     - mkdir -p exampleSite/themes/pustota
     - cp -r layouts static theme.toml exampleSite/themes/pustota/
     - cd exampleSite
-    - hugo --minify --baseURL "https://pustota-theme.gitlab.io/" -d ../public
+    - hugo --minify --baseURL "https://pustota-theme-a5045e.gitlab.io/" -d ../public
   artifacts:
     paths:
       - public
