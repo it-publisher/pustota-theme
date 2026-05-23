@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="post-list">
+  {{ range (.Paginator.Pages) }}
+  <article class="post-preview">
+    <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+    <div class="post-content">{{ .Content }}</div>
+    <footer class="post-footer">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+      {{ with .Params.tags }}
+      <div class="tags">
+        {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>{{ end }}
+      </div>
+      {{ end }}
+    </footer>
+  </article>
+  {{ end }}
+  {{ partial "pagination.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,24 @@
+{{- $pag := $.Paginator }}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pagination">
+  {{- if $pag.HasPrev }}
+  <a href="{{ $pag.Prev.URL }}" class="pagination-arrow">←</a>
+  {{- else }}
+  <span class="pagination-arrow disabled">←</span>
+  {{- end }}
+
+  {{- range $pag.Pagers }}
+  {{- if eq . $pag }}
+  <span class="pagination-page active">{{ .PageNumber }}</span>
+  {{- else }}
+  <a href="{{ .URL }}" class="pagination-page">{{ .PageNumber }}</a>
+  {{- end }}
+  {{- end }}
+
+  {{- if $pag.HasNext }}
+  <a href="{{ $pag.Next.URL }}" class="pagination-arrow">→</a>
+  {{- else }}
+  <span class="pagination-arrow disabled">→</span>
+  {{- end }}
+</nav>
+{{- end }}

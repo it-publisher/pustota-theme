@@ -1,0 +1,416 @@
+:root {
+  --backgroundColor: #fff;
+  --foregroundColor: #000;
+  --thinRuleColor: rgba(0, 0, 0, 0.15);
+  --headingsColor: #000;
+  --headingsUnderlineColor: rgba(0, 0, 0, 0.15);
+  --linkColor: #0060a0;
+  --linkUnderlineColor: rgba(0, 96, 160, 0.15);
+  --linkColorVisited: #70a0b0;
+  --hoverColor: #b03000;
+  --hoverUnderlineColor: rgba(176, 48, 0, 0.15);
+  --tagColor: #556677;
+  --tagUnderlineColor: rgba(0, 0, 0, 0.15);
+  --engineTextColor: #a0a0a0;
+  --mainFontFamily: system-ui, -apple-system, BlinkMacSystemFont, "SF UI Text", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  --noteTitleFontSize: 36px;
+  --noteTitleLineHeight: 42px;
+  --noteTextFontSize: 20px;
+  --noteTextLineHeight: 28px;
+  --smallFontSize: 12px;
+  --smallLineHeight: 16px;
+  --marginTop: 48px;
+  --marginLeft: 315px;
+  --marginRight: 9%;
+  --avatarSize: 48px;
+  --avatarGap: 16px;
+  --time: .2s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --backgroundColor: rgb(32, 32, 32);
+    --foregroundColor: rgb(192, 192, 192);
+    --thinRuleColor: rgba(192, 192, 192, .25);
+    --headingsColor: rgb(255, 255, 255);
+    --headingsUnderlineColor: rgba(255, 255, 255, .25);
+    --linkColor: rgb(0, 128, 212);
+    --linkUnderlineColor: rgba(0, 128, 212, .25);
+    --linkColorVisited: rgb(64, 96, 144);
+    --hoverColor: rgb(240, 64, 32);
+    --hoverUnderlineColor: rgba(240, 64, 32, .25);
+    --engineTextColor: rgb(128, 128, 128);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--backgroundColor);
+  color: var(--foregroundColor);
+  font-family: var(--mainFontFamily);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+a {
+  color: var(--linkColor);
+  border-color: var(--linkUnderlineColor);
+  text-decoration: none;
+  border-bottom: 1px solid;
+  transition: color var(--time) ease-out, border-color var(--time) ease-out;
+}
+
+a:visited {
+  color: var(--linkColorVisited);
+  border-color: var(--linkUnderlineColor);
+}
+
+a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+  transition: none;
+}
+
+/* Layout */
+
+body > header {
+  padding: var(--marginTop) 0 0;
+  margin: 0 var(--marginRight) 0 var(--marginLeft);
+}
+
+main {
+  margin: 0 var(--marginRight) 60px var(--marginLeft);
+  padding-top: 70px;
+}
+
+body > footer {
+  margin: 0 var(--marginRight) 40px var(--marginLeft);
+  color: var(--engineTextColor);
+  font-size: var(--smallFontSize);
+  line-height: var(--smallLineHeight);
+  text-align: left;
+}
+
+/* Site header */
+
+.site-header-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--avatarGap);
+  margin-left: calc(-1 * (var(--avatarSize) + var(--avatarGap)));
+}
+
+.site-avatar {
+  width: var(--avatarSize);
+  height: var(--avatarSize);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.site-title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.site-title a {
+  color: var(--headingsColor);
+  border-color: var(--headingsUnderlineColor);
+}
+
+.site-title a:visited { color: var(--headingsColor); }
+
+.site-title a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+.site-nav {
+  font-size: 16px;
+  line-height: 26px;
+  padding-left: 10px;
+}
+
+.site-nav a {
+  color: var(--foregroundColor);
+  border-color: var(--thinRuleColor);
+}
+
+.site-nav a:visited { color: var(--foregroundColor); }
+
+.site-nav a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+/* Post list */
+
+.post-list { display: flex; flex-direction: column; }
+
+.post-preview {
+  margin: 0 0 60px;
+}
+
+.post-preview h2 {
+  font-size: var(--noteTitleFontSize);
+  line-height: var(--noteTitleLineHeight);
+  font-weight: bold;
+  max-width: 720px;
+  margin: 0 0 8px;
+  word-break: break-word;
+}
+
+.post-preview h2 a {
+  color: var(--headingsColor);
+  border-color: var(--headingsUnderlineColor);
+}
+
+.post-preview h2 a:visited { color: var(--headingsColor); }
+
+.post-preview h2 a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+/* Compact post preview (tag pages) */
+
+.post-preview--compact h2 {
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.post-summary {
+  font-size: var(--noteTextFontSize);
+  line-height: var(--noteTextLineHeight);
+  max-width: 720px;
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Post content */
+
+.post-content {
+  font-size: var(--noteTextFontSize);
+  line-height: var(--noteTextLineHeight);
+  margin: 0 0 16px;
+}
+
+.post-content p,
+.post-content ul,
+.post-content ol,
+.post-content blockquote {
+  max-width: 720px;
+  margin: 0 0 10px;
+}
+
+.post-content h2 {
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: normal;
+  color: var(--headingsColor);
+  margin: 36px 0 10px;
+  max-width: 720px;
+}
+
+.post-content h3 {
+  font-weight: bold;
+  color: var(--headingsColor);
+  margin: 36px 0 0;
+  max-width: 720px;
+}
+
+.post-content blockquote {
+  padding-left: 40px;
+  border: none;
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 40px;
+}
+
+.post-content ul li { list-style-type: none; }
+
+.post-content hr {
+  border: none;
+  border-top: 1px solid var(--thinRuleColor);
+  margin: 26px 0 16px;
+}
+
+.post-content strong { color: var(--headingsColor); }
+
+.post-content a {
+  color: var(--linkColor);
+  border-color: var(--linkUnderlineColor);
+}
+
+.post-content a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+/* Single post header */
+
+.post-header {
+  margin-bottom: 16px;
+}
+
+.post-header h1 {
+  font-size: var(--noteTitleFontSize);
+  line-height: var(--noteTitleLineHeight);
+  font-weight: bold;
+  max-width: 720px;
+  margin: 0 0 8px;
+  word-break: break-word;
+  color: var(--headingsColor);
+}
+
+/* Post footer (tags + date) */
+
+.post-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+  margin-top: 20px;
+  font-size: var(--smallFontSize);
+  line-height: var(--smallLineHeight);
+}
+
+.post-footer .tags,
+.post-footer time {
+  text-align: left;
+}
+
+time {
+  color: var(--engineTextColor);
+  font-size: var(--smallFontSize);
+  line-height: var(--smallLineHeight);
+}
+
+/* Tags */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  line-height: var(--smallLineHeight);
+}
+
+.tag {
+  color: var(--tagColor);
+  border-color: var(--tagUnderlineColor);
+  font-size: inherit;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.tag:visited { color: var(--tagColor); }
+
+.tag:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+/* Post navigation */
+
+.post-nav {
+  display: grid;
+  grid-gap: 24px 20px;
+  grid-template-columns: 1fr 1fr;
+  padding: 8px 0;
+  margin-top: 40px;
+  font-size: var(--smallFontSize);
+  line-height: var(--smallLineHeight);
+}
+
+.post-nav a,
+.post-nav a:visited {
+  color: var(--headingsColor);
+  border-bottom: none;
+}
+
+.post-nav a:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+/* Pagination */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 2.5rem;
+  font-size: var(--smallFontSize);
+  line-height: var(--smallLineHeight);
+}
+
+.pagination-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  color: var(--linkColor);
+  border-color: var(--linkUnderlineColor);
+}
+
+.pagination-page:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+.pagination-page.active {
+  color: var(--foregroundColor);
+  border-color: transparent;
+  font-weight: bold;
+}
+
+.pagination-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  color: var(--linkColor);
+  border-color: var(--linkUnderlineColor);
+}
+
+.pagination-arrow:hover {
+  color: var(--hoverColor);
+  border-color: var(--hoverUnderlineColor);
+}
+
+.pagination-arrow.disabled {
+  color: var(--engineTextColor);
+  border-color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 1200px) {
+  :root {
+    --marginLeft: 9%;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  :root {
+    --marginLeft: 4%;
+    --marginRight: 4%;
+  }
+
+  .site-header-inner {
+    margin-left: 0;
+  }
+}

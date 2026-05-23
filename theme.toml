@@ -1,0 +1,8 @@
+name = "Pustota"
+license = "MIT"
+description = "Minimalist Hugo blog theme with sidebar layout, dark mode, and clean typography"
+homepage = ""
+min_version = "0.128.0"
+
+[author]
+  name = "Mirra Trubnikova"

@@ -1,0 +1,29 @@
+baseURL = "https://example.com/"
+languageCode = "ru-RU"
+title = "Pustota"
+theme = "pustota"
+defaultContentLanguage = "ru"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Мирра Трубникова"
+  description = "Минималистичная тема для Hugo"
+
+[[params.nav]]
+  name = "Заметки"
+  url = "/tags/заметки/"
+
+[[params.nav]]
+  name = "Забота"
+  url = "/tags/забота/"
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

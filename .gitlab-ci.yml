@@ -1,0 +1,16 @@
+image: hugomods/hugo:exts
+
+variables:
+  HUGO_ENV: production
+
+pages:
+  script:
+    - mkdir -p exampleSite/themes/pustota
+    - cp -r layouts static theme.toml exampleSite/themes/pustota/
+    - cd exampleSite
+    - hugo --minify --baseURL "https://pustota-theme.gitlab.io/" -d ../public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

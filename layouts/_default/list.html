@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="post-list">
+  {{ range .Paginator.Pages }}
+  <article class="post-preview post-preview--compact">
+    <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+    <p class="post-summary">{{ .Summary | plainify }}</p>
+  </article>
+  {{ end }}
+  {{ partial "pagination.html" . }}
+</div>
+{{ end }}
